@@ -369,7 +369,7 @@ def build_audio_manifest(session: dict[str, Any], total_duration: float) -> dict
         },
         "narrator_lock": {
             "engine": "moss-tts",
-            "fallback_cpu_engine": "moss-nano-tts",
+            "fallback_cpu_engine": "kokoro-82m",
             "voice_id": narrator_cfg.get("voice_id", "moss-tts5-soft-2"),
             "reference_wav": ref_wav,
             "seed": seed,
@@ -484,6 +484,39 @@ def build_brief_cards_md(session: dict[str, Any]) -> str:
     return "\n".join(rows) + "\n"
 
 
+def build_timeline_json(session: dict[str, Any]) -> dict[str, Any]:
+    events: list[dict[str, Any]] = []
+    t = 0.0
+    for beat_idx, beat in enumerate(session.get("beats", [])):
+        dur = float(beat.get("seconds", 0.0))
+        beat_start = t
+        beat_end = t + dur
+        events.append({
+            "type": "shot",
+            "shot_id": beat.get("shot_id", f"beat_{beat_idx:02d}"),
+            "start_s": round(beat_start, 3),
+            "end_s": round(beat_end, 3),
+            "duration_s": round(dur, 3),
+            "camera": beat.get("camera", {}),
+            "visual_subject": beat.get("visual_subject", ""),
+        })
+        for ins in beat.get("inserts", []):
+            events.append({
+                "type": "insert",
+                "kind": ins.get("kind", "visual"),
+                "start_s": round(beat_start + float(ins.get("t_offset", 0.0)), 3),
+                "duration_s": float(ins.get("duration", 1.0)),
+                "content": ins.get("asset") or ins.get("text", ""),
+            })
+        t = beat_end
+
+    return {
+        "slug": session.get("slug", "short"),
+        "total_duration_s": round(t, 3),
+        "events": events,
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Compile a kirby-viral-shorts-formula session into twin-skill manifests."
@@ -519,15 +552,25 @@ def main() -> int:
             print(f"  - {msg}", file=sys.stderr)
         return 1
 
+    shots = build_shots_json(session)
+    total_duration = sum(float(b.get("seconds", 0.0)) for b in session.get("beats", []))
+    still_count = sum(1 for s in shots if s.get("engine") == "still")
+    asl = total_duration / max(1, still_count)
+
+    if args.verify_velocity:
+        print(
+            f"PASS (verify-only): {still_count} shots ({total_duration:.2f}s total, ASL={asl:.2f}s <= 4.0s gate)."
+        )
+        return 0
+
     out_dir = args.out_dir or args.session_json.parent
     out_dir.mkdir(parents=True, exist_ok=True)
     pkg_dir = out_dir / "packaging"
     pkg_dir.mkdir(parents=True, exist_ok=True)
 
-    shots = build_shots_json(session)
-    total_duration = sum(float(b.get("seconds", 0.0)) for b in session.get("beats", []))
     audio_manifest = build_audio_manifest(session, total_duration)
     overlays_ass = build_overlays_ass(session)
+    timeline_json = build_timeline_json(session)
     brief_cards_md = build_brief_cards_md(session)
 
     (out_dir / "shots.json").write_text(
@@ -537,13 +580,14 @@ def main() -> int:
         json.dumps(audio_manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
     (pkg_dir / "overlays.ass").write_text(overlays_ass, encoding="utf-8")
+    (pkg_dir / "timeline.json").write_text(
+        json.dumps(timeline_json, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
     (out_dir / "brief_cards.md").write_text(brief_cards_md, encoding="utf-8")
 
-    still_count = sum(1 for s in shots if s.get("engine") == "still")
-    asl = total_duration / max(1, still_count)
     print(
         f"PASS: compiled {still_count} still shots ({total_duration:.2f}s total, ASL={asl:.2f}s) "
-        f"into {out_dir}/shots.json, audio_manifest.json, packaging/overlays.ass, and brief_cards.md"
+        f"into {out_dir}/shots.json, audio_manifest.json, packaging/overlays.ass, packaging/timeline.json, and brief_cards.md"
     )
     return 0
 

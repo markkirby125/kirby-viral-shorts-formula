@@ -106,7 +106,7 @@ The second output of `scripts/compile_to_twins.py` is `<slug>/audio_manifest.jso
   },
   "narrator_lock": {
     "engine": "moss-tts",
-    "fallback_cpu_engine": "moss-nano-tts",
+    "fallback_cpu_engine": "kokoro-82m",
     "voice_id": "moss-tts5-soft-2",
     "reference_wav": "/home/paulk/Desktop/YouTube Videos/Fast Evidence/batch-01/narrator-candidates/moss-tts5-soft-2.wav",
     "seed": 42,
