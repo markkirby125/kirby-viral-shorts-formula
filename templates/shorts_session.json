@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "slug": "india-vs-china-20261113",
+  "created_at": "2026-11-13T00:00:00Z",
+  "updated_at": "2026-11-13T00:00:00Z",
+  "stage": 0,
+  "stage_status": {
+    "0": "pending",
+    "1": "pending",
+    "2": "pending",
+    "3": "pending",
+    "4": "pending",
+    "5": "pending"
+  },
+  "archetype": "comparative_duel",
+  "rea_telemetry": {
+    "source_video": "",
+    "duration_s": 46.733,
+    "shot_count": 7,
+    "avg_shot_s": 6.68,
+    "internal_event_interval_s": 1.65,
+    "vocal_dominance_lu": 13.5,
+    "integrated_lufs": -15.7
+  },
+  "hook_contract": {
+    "spoken_line": "If China and India actually go to war, who would win? Let's find out!",
+    "lane_0_text": "INDIA VS CHINA",
+    "lane_0_bg": "#FFD304",
+    "lane_0_fg": "#000000",
+    "lane_1_text": "WHO WOULD WIN",
+    "lane_1_bg": "#FE0000",
+    "lane_1_fg": "#FFFFFF",
+    "opening_visual": "Dark navy map of Asia with glowing contested Himalayan border and dual troop counters.",
+    "opening_sfx": "Deep cinematic sub-bass impact thump with sharp metallic map ping",
+    "hook_verified": true
+  },
+  "narrator_lock": {
+    "engine": "moss-tts",
+    "voice_id": "moss-tts5-soft-2",
+    "reference_wav": "/home/paulk/Desktop/YouTube Videos/Fast Evidence/batch-01/narrator-candidates/moss-tts5-soft-2.wav",
+    "seed": 42
+  },
+  "beats": [
+    {
+      "id": "s01",
+      "start_s": 0.0,
+      "seconds": 3.0,
+      "size": "MS",
+      "camera": "level, fast push",
+      "visual_action": "Dark navy map of Asia with glowing contested Himalayan border and dual flag emblems.",
+      "acting": "Border line pulses between India and China.",
+      "motion": {
+        "type": "push",
+        "rate": 0.015
+      },
+      "transition_in": {
+        "type": "start",
+        "duration": 0.0
+      },
+      "spoken_line": "If China and India actually go to war, who would win? Let's find out!",
+      "events": [
+        {
+          "t": 0.0,
+          "kind": "appear",
+          "label": "INDIA VS CHINA / WHO WOULD WIN"
+        },
+        {
+          "t": 1.5,
+          "kind": "change",
+          "label": "Border flash"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "start_s": 3.0,
+      "seconds": 3.0,
+      "size": "MS",
+      "camera": "level, smooth drift",
+      "visual_action": "Split comparison arena showing population tickers and mountain troop silhouettes.",
+      "acting": "Slot-machine counter rolls to one point four billion on both sides.",
+      "motion": {
+        "type": "pan",
+        "dx": 24,
+        "dy": 0
+      },
+      "transition_in": {
+        "type": "whip",
+        "duration": 0.25
+      },
+      "spoken_line": "Both nations hold one point four billion people along a freezing mountain border.",
+      "events": [
+        {
+          "t": 3.2,
+          "kind": "appear",
+          "label": "Slot counter 1.4B"
+        },
+        {
+          "t": 4.6,
+          "kind": "change",
+          "label": "Mountain elevation badge"
+        }
+      ]
+    }
+  ],
+  "inserts": [
+    {
+      "id": "iCounter01",
+      "template": "slot-counter",
+      "start_s": 3.2,
+      "seconds": 2.5,
+      "text": [
+        "1.4 BILLION"
+      ],
+      "place": {
+        "x": 540,
+        "y": 860,
+        "w": 760
+      }
+    }
+  ],
+  "cards": [
+    {
+      "start_s": 0.0,
+      "end_s": 3.0,
+      "type": "HOOK",
+      "lines": [
+        "INDIA VS CHINA",
+        "WHO WOULD WIN"
+      ],
+      "visual": "Dual-lane Yellow #FFD304 and Red #FE0000 header banner",
+      "enforce_reading_time": true
+    },
+    {
+      "start_s": 3.0,
+      "end_s": 6.0,
+      "type": "STAT",
+      "lines": [
+        "1.4 BILLION"
+      ],
+      "visual": "Slot-machine animated population counter",
+      "enforce_reading_time": true
+    }
+  ],
+  "checks": [],
+  "status": "in_progress"
+}
