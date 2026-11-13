@@ -138,11 +138,11 @@ The second output of `scripts/compile_to_twins.py` is `<slug>/audio_manifest.jso
       "cue_id": "sfx-002",
       "at_s": 3.0,
       "duration_s": 0.4,
-      "engine": "sa3-sfx",
+      "engine": "moss-sfx-v2",
       "role": "transition_whip",
       "target_lufs": -22.0,
       "prompt": "Fast tight directional whip pan whoosh transition",
-      "command": "sa3-sfx --prompt \"Fast tight directional whip pan whoosh transition\" --seconds 1 -o \"audio/sfx_002.wav\""
+      "command": "moss-sfx-v2 -p \"Fast tight directional whip pan whoosh transition\" -s 2 -o \"audio/sfx_002.wav\""
     }
   ],
   "assembly_mix_filter": "apad=whole_dur={duration_s},atrim=end={duration_s},loudnorm=I=-14:TP=-1.5:LRA=11"

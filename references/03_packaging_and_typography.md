@@ -81,7 +81,7 @@ Style: badge_cyan,Sans,68,&H00000000,&H0000FFFF,&H00FFC800,&H00FFC800,-1,0,0,0,1
 
 1. **Slot-Machine Number Tickers:**
    * When presenting comparative metrics (`1.4B` population, `$200B` budget, `27` feet, `14` buns), never display a static number for `> 1.5s`.
-   * Roll the digits rapidly over `0.4s–0.8s` (`12–24 frames` at `30 fps`) using sequential ASS `Dialogue:` frames (`0.04s` step) or a code-rendered HTML/PIL insert (`template: "slot-counter"`), paired with a `sa3-sfx` mechanical tick roll.
+   * Roll the digits rapidly over `0.4s–0.8s` (`12–24 frames` at `30 fps`) using sequential ASS `Dialogue:` frames (`0.04s` step) or a code-rendered HTML/PIL insert (`template: "slot-counter"`), paired with a `moss-sfx-v2` mechanical tick roll.
 2. **Scale-Pop Display Numerals (`huazi`):**
    * In `episodic_carousel` Shorts, scale milestone numbers (`"27"`, `"01"`, `"1982"`) from `120%` to `100%` over `150ms` (`\t(0,150,\fscx100\fscy100)`) tilted at `-6°` to `-9°` (`Angle: -9`).
 3. **Reading-Time & Minus-Sign Invariants:**

@@ -343,12 +343,12 @@ def build_audio_manifest(session: dict[str, Any], total_duration: float) -> dict
                     "cue_id": f"sfx-{bid}-{t_type}",
                     "at_s": start_s,
                     "duration_s": float(trans.get("duration", 0.3)),
-                    "engine": "sa3-sfx",
+                    "engine": "moss-sfx-v2",
                     "role": f"transition_{t_type}",
                     "target_lufs": -22.3,
                     "prompt": prompt,
                     "out_wav": sfx_out,
-                    "command": f'sa3-sfx --prompt "{prompt}" --seconds 1 -o "{sfx_out}"',
+                    "command": f'moss-sfx-v2 -p "{prompt}" -s 2 -o "{sfx_out}"',
                 }
             )
 

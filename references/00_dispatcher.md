@@ -16,7 +16,7 @@ Programmatic decoding and construction engine for 30–60s vertical YouTube Shor
 2. **Audio & Loudness Target → [`../../kirby-local-first-video-pipeline/SKILL.md`](../../kirby-local-first-video-pipeline/SKILL.md)**
    - Emits `audio_manifest.json` (`@route_table` + `@tts_ledger` compatible cue sheet).
    - **Narration Lock:** `moss-tts` (`moss-tts5-soft-2` reference clone `-r`, `--seed 42` on GPU ROCm, or local CPU `Kokoro-82M` for fast scratch takes; never `-i` for narrator; all decimals spoken with leading zero, e.g., `"zero point two six"`).
-   - **Mix & Loudness Invariants:** Integrated **−14.0 LUFS ±1.0 LU**, True Peak **≤ −1.0 dBTP**, and **≥ +13.0 LU vocal dominance** over the music bed (−15 LUFS VO vs −28 to −30 LUFS bed), punctuated by `moss-sfx-v2` (cinematic thumps/whooshes) and `sa3-sfx` (rapid counter ticks/wipes) synced to transitions.
+   - **Mix & Loudness Invariants:** Integrated **−14.0 LUFS ±1.0 LU**, True Peak **≤ −1.0 dBTP**, and **≥ +13.0 LU vocal dominance** over the music bed (−15 LUFS VO vs −28 to −30 LUFS bed), punctuated by `moss-sfx-v2` (thumps, whooshes, counter ticks, wipes; sole SFX tool, policy 2026-11-13) synced to transitions.
 
 ---
 
@@ -47,6 +47,6 @@ Every run tracks its state in `<slug>/shorts_session.json` (initialized from `te
 ## 🔗 Related Skills in the Kirby Ecosystem
 
 * [`../../kirby-coded-motion-studio/SKILL.md`](../../kirby-coded-motion-studio/SKILL.md) — Visual compilation target (`@shot_list`, `@motion_spec`, deterministic ffmpeg/HyperFrames/PIL assembly).
-* [`../../kirby-local-first-video-pipeline/SKILL.md`](../../kirby-local-first-video-pipeline/SKILL.md) — Audio compilation target (`@route_table`, `@tts_ledger`, `moss-tts`, `moss-sfx-v2`, `sa3-sfx`, `moss-transcribe`, `bin/audio_qa.py`).
+* [`../../kirby-local-first-video-pipeline/SKILL.md`](../../kirby-local-first-video-pipeline/SKILL.md) — Audio compilation target (`@route_table`, `@tts_ledger`, `moss-tts`, `moss-sfx-v2`, `moss-transcribe`, `bin/audio_qa.py`).
 * [`../../kirby-yt-faceless-formula/SKILL.md`](../../kirby-yt-faceless-formula/SKILL.md) — Long-form (8+ min) NotebookLM manual conductor workflow.
 * [`../../kirby-skills-collection/SKILL.md`](../../kirby-skills-collection/SKILL.md) — Master registry of Kirby skills.
