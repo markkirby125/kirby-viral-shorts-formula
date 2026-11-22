@@ -49,4 +49,6 @@ Every run tracks its state in `<slug>/shorts_session.json` (initialized from `te
 * [`../../kirby-coded-motion-studio/SKILL.md`](../../kirby-coded-motion-studio/SKILL.md) — Visual compilation target (`@shot_list`, `@motion_spec`, deterministic ffmpeg/HyperFrames/PIL assembly).
 * [`../../kirby-local-first-video-pipeline/SKILL.md`](../../kirby-local-first-video-pipeline/SKILL.md) — Audio compilation target (`@route_table`, `@tts_ledger`, `moss-tts`, `moss-sfx-v2`, `moss-transcribe`, `bin/audio_qa.py`).
 * [`../../kirby-yt-faceless-formula/SKILL.md`](../../kirby-yt-faceless-formula/SKILL.md) — Long-form (8+ min) NotebookLM manual conductor workflow.
+* [`../../kirby-off-page-seo/SKILL.md`](../../kirby-off-page-seo/SKILL.md) — Off-page community hubs (`Module 26`) & `Instagram Reels` referral loops.
+* [`../../kirby-linkable-microsite-factory/SKILL.md`](../../kirby-linkable-microsite-factory/SKILL.md) — Standalone SSR utility link magnets & microsites receiving external social referral traffic.
 * [`../../kirby-skills-collection/SKILL.md`](../../kirby-skills-collection/SKILL.md) — Master registry of Kirby skills.

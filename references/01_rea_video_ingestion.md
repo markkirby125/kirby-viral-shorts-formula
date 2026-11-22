@@ -104,3 +104,5 @@ Write the extracted metrics into `shorts_session.json["rea_telemetry"]`:
 * `internal_event_interval_s`: Mean time between `events[]` + `text_cues[]` (`<= 2.0s`).
 * `vocal_dominance_lu`: Measured vocal-to-music delta (`>= 13.0`).
 * `archetype`: Selected archetype for the new Short (see `02_retention_mechanics_and_hooks.md`).
+* `in_situ_product_footage_pct`: Share of visual shots containing real product/UI or physical footage when covering commercial topics (Nov 2026 anti-slop guard).
+* `proper_noun_pronunciation_ledger`: Verified phonetic spellings for real entities before MOSS TTS synthesis (`Beatline Sports` guardrail, `eEQP8D3R7i4`).

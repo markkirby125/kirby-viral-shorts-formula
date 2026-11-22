@@ -75,3 +75,10 @@ Every Short must declare **one** of the 4 structural archetypes in Stage 0:
 3. **Zero-Slop Outro Invariant:**
    * **FORBIDDEN:** Never include *"Thanks for watching"*, *"Subscribe for part 2"*, *"What do you think? Comment below"*, or any trailing silence `> 0.15s`.
    * **REQUIRED:** The video file MUST terminate within `0.10s–0.25s` of the final punchline syllable or final card end, so YouTube's player loops seamlessly back to `t = 0.00s` before the viewer can swipe.
+
+---
+
+## 4. Cross-Platform Traffic Extension & In-Situ Real-World Proof Overrides (Nov 2026)
+
+* **Cross-Platform Extension Beyond YouTube Shorts (`Instagram Reels` High-Cadence Track — directional, single-source, `Af9rvlVPQCQ`):** Repurpose proven `0–3s` hook contracts into high-cadence `Instagram Reels` distribution (`~3 reels/day`; single-source case report of `0 -> 30,000+` followers in `~3 months`, unverified as a universal SLA) specifically to funnel external referral traffic into owned community hubs (`../../kirby-off-page-seo/SKILL.md` Module 26) or standalone utility sites (`../../kirby-linkable-microsite-factory/SKILL.md`).
+* **In-Situ Real-World Footage Override (`OkqtB_oge9U` / `eEQP8D3R7i4`):** For product demos, local trade breakdowns, or software walk-throughs, anchor the `0–3s` opening frame and core body beats with **authentic captured product/UI or physical footage** rather than pure generic stock loops; enforce local-only MOSS TTS and pre-render claim verification (`Beatline Sports` anti-slop failure: never publish unverified AI commentary or mispronounced proper nouns).
