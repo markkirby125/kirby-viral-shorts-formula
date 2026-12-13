@@ -89,6 +89,7 @@ Every visual beat in `shorts_session.json["beats"]` maps to a `still` row in `sh
 ## 2. Audio Compilation → `kirby-local-first-video-pipeline` (`audio_manifest.json`)
 
 The second output of `scripts/compile_to_twins.py` is `<slug>/audio_manifest.json`, which configures the 100% local MOSS audio stack and enforces the empirical loudness/stem telemetry from our decomposed Shorts.
+- **Multi-chunk `vo_lines` mastering (`tts_volume_drift_fix`, `agent-kb: yt.prod.rules`):** Split multi-chunk VO strictly on terminal punctuation (`>= 1.5 s` chunks), clean each chunk with `silenceremove` + `speechnorm=e=3:r=0.0001:l=1`, normalize each chunk to `-16 LUFS`, apply 15 ms fades and join with 20 ms `acrossfade`, then run final two-pass `ffmpeg-normalize` to `-14 LUFS / -1.5 dBTP`; never raw `-c copy` concat.
 
 ### Exact `audio_manifest.json` Schema
 ```json

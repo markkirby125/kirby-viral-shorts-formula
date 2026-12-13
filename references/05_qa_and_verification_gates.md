@@ -37,7 +37,7 @@ Shorts compete in a loud, mobile feed. Quiet mixes, clipping peaks, or muddy mus
 ### Verification Commands
 ```bash
 # 1. Preferred house delivery gate (if bin/audio_qa.py is present in workspace)
-python3 bin/audio_qa.py <rendered_short.mp4> --deliver
+python3 bin/audio_qa.py <rendered_short.mp4> --min-speech <sec>
 
 # 2. Universal ffmpeg EBU R128 cross-check (always run and log I: and Peak:)
 ffmpeg -hide_banner -nostats -i <rendered_short.mp4> -af ebur128=peak=true -f null - 2>&1 | tail -12
@@ -67,3 +67,8 @@ Every on-screen card declared in `<slug>/brief_cards.md` (or the project brief's
 * **Exit `0` (`PASS`):** Every card's text and start frame match the brief, and total video duration matches the last card's end time within `±0.25s`.
 * **Exit `1` (`FAIL`):** Mismatch list printed (wrong digits, late entrance, or early cut-off). Retime the offending card in `overlays.ass` / `shots.json` and re-render.
 * **Exit `2` (`ERROR`):** Tool/environment error (missing `rapidocr`, unreadable file, malformed table). Never treat Exit `2` as `PASS` or `FAIL`—fix the invocation and re-run.
+
+---
+
+## Post-Publish Retention Diagnostic
+Log 48 h / 7 d metrics against Dec 2026 thresholds in `agent-kb: kb_get("yt.strategy.shorts_and_launch_playbook")` (Stayed ≥ 70–80%, 0:03 ≥ 80%, 30s+ APV ≥ 70%; avoid 50-view diagnosis, multi-variable edits, or delete-and-reupload).

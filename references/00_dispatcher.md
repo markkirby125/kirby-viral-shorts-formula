@@ -2,6 +2,8 @@
 
 Programmatic decoding and construction engine for 30–60s vertical YouTube Shorts (9:16, 1080×1920 at 30 fps). Grounded in empirical `rea-video decompose` telemetry from multi-million-view Infographics Show Shorts (6.6M–11M views), this skill turns raw reference decompositions or topic briefs into deterministic, 100% local production manifests.
 
+> **Ground truth (`agent-kb`):** Call `kb_get("yt.strategy.shorts_and_launch_playbook")` (Dec 2026 retention benchmarks, Kallaway structure, Oct 2026 anti-models, launch hygiene) and `kb_get("yt.prod.rules")` (local voice locks, `tts_volume_drift_fix`, mastering axioms).
+
 ---
 
 ## 🎯 Dual Compilation Target (The Twin Skills)

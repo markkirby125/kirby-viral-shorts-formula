@@ -1,6 +1,6 @@
 # Module 02: Retention Mechanics, 0–3s Hook Contract & Narrative Archetypes
 
-Viral Shorts win or die on two metrics: **Viewed-vs-Swiped-Away Rate** (governed by seconds `0.0–3.0`) and **Average Percentage Viewed > 100%** (governed by escalation velocity and the zero-slop loop payoff).
+Viral Shorts win or die on **Dec 2026 retention benchmarks** (`agent-kb: kb_get("yt.strategy.shorts_and_launch_playbook")`): **Stayed-to-Watch ≥ 70–80%** (`>80%` excellent), **0:03 retention ≥ 80%**, and **30s+ APV ≥ 70%** — replays are a bonus, not the goal.
 
 ---
 
@@ -72,9 +72,17 @@ Every Short must declare **one** of the 4 structural archetypes in Stage 0:
 2. **TTS Numeral Hygiene:**
    * Write decimals phonetically with the leading zero spoken (`"zero point two six"`, never `"0.26"` or `".26"`).
    * Expand currency/abbreviations in the spoken script (`"two hundred billion dollars"` in VO while the on-screen badge shows `"+-$200B"`).
-3. **Zero-Slop Outro Invariant:**
+3. **Lock-In, Mid-Short Re-Hook & Promise-Delay-Deliver (Dec 2026 Kallaway Beat Structure):**
+   * **Lock-In (lines 2–4):** Immediately after the `<= 15w` hook (zero runway), lock the viewer in by raising the stakes, showing proof, or framing the tension before entering Body 1.
+   * **Mid-Short Re-Hook (60–75 words / ~20–25s):** Inject a pattern-interrupt pivot or escalation twist midway through to reset attention before Body 2.
+   * **Promise–Delay–Deliver (2–3s cadence):** Open a micro-curiosity loop, delay resolution by 2–3s with a visual/kinetic shift, then deliver before opening the next beat.
+4. **Zero-Slop Outro Invariant:**
    * **FORBIDDEN:** Never include *"Thanks for watching"*, *"Subscribe for part 2"*, *"What do you think? Comment below"*, or any trailing silence `> 0.15s`.
    * **REQUIRED:** The video file MUST terminate within `0.10s–0.25s` of the final punchline syllable or final card end, so YouTube's player loops seamlessly back to `t = 0.00s` before the viewer can swipe.
+5. **Oct 2026 Anti-Models & Launch Hygiene (`agent-kb: yt.strategy.shorts_and_launch_playbook`):**
+   * **No duplicate-body hook spam:** Never upload multiple Shorts sharing the same body with swapped hooks (Oct 2026 throttle) — run a 3-cut A/B hook test instead.
+   * **No raw 16:9 recrops:** Native 9:16 framing outperforms raw 16:9 recrops (`61%` vs `28%` retention); re-compose vertically or re-render natively.
+   * **No `> 1m` Content ID overlaps**, **zero profanity in title/thumbnail/first 15s**, and **never delete-and-reupload** a live Short.
 
 ---
 
